@@ -1,0 +1,20 @@
+#!/bin/sh
+# Starts the moneymoney-cospend CLI with the first Python 3.9+ it finds.
+# Works from the source folder (code in ../src) and inside the helper app
+# (code in ./python next to this script).
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -d "$here/python/moneymoney_cospend" ]; then
+  pkg="$here/python"
+else
+  pkg="$here/../src"
+fi
+
+for py in "${MONEYMONEY_COSPEND_PYTHON:-}" /opt/homebrew/bin/python3 /usr/local/bin/python3 /usr/bin/python3; do
+  [ -n "$py" ] && [ -x "$py" ] || continue
+  if "$py" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' >/dev/null 2>&1; then
+    PYTHONPATH="$pkg" exec "$py" -m moneymoney_cospend "$@"
+  fi
+done
+
+echo "MoneyMoney Cospend needs Python 3.9 or newer. macOS offers to install it as part of the Command Line Tools: click Install in that window, wait until it finishes, then try again. (In Terminal: xcode-select --install)" >&2
+exit 127
