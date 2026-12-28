@@ -2,5 +2,21 @@
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:mmc="https://github.com/iwan-uschka/moneymoney-cospend/appcast">
   <channel>
     <title>MoneyMoney Cospend</title>
+    <item>
+      <title>Version 0.2.0</title>
+      <pubDate>Mon, 28 Dec 2026 18:01:29 +0100</pubDate>
+      <sparkle:version>0.2.0</sparkle:version>
+      <description><![CDATA[
+<h3>Added</h3>
+<ul>
+<li>Select transactions in MoneyMoney and send them to a Nextcloud Cospend project, one bill per transaction.</li>
+<li>A setup window asks for the share link, its password and your name.</li>
+<li>The app checks GitHub for new versions once a day and installs them after a click on "Update now".</li>
+</ul>
+      ]]></description>
+      <enclosure url="https://github.com/iwan-uschka/moneymoney-cospend/releases/download/v0.2.0/MoneyMoney-Cospend-0.2.0.zip" length="1961603" type="application/zip"
+                 mmc:sha256="6a765028fde19a4dc21fcc11ad2f1fb5cdf49c51b5d95454b7b16bfb05a13a7e"
+                 mmc:ecdsaSignature="MEQCIFHj36u93nqwi7Ym744fGEmratDPLAdqWEExFB22ikVxAiAbiGmCXBBQylsY/DlJGbEgxbf9E3DVwgLx7raXm8JhEQ=="/>
+    </item>
   </channel>
 </rss>
